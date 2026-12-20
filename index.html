@@ -893,26 +893,44 @@ const SEGIN={id:'sg',title:'Tu desafío',
   if(ev==='phRep'){o.done.push('ph');o.msg='¡Bien! Denunciaste el correo falso: imitaba a la dirección con un dominio parecido, con guiones y .com.';o.ok=1}
   return o},
  win:'¡Lo lograste! Trabajas con la cuenta institucional, cerraste las puertas abiertas, la contraseña es fuerte, la verificación en dos pasos está activa y denunciaste el correo falso.',
- hint(){if(!has('sg','ins'))return 'Arriba a la derecha está la inicial de la cuenta activa. Ábrela: ahí ves las dos cuentas y pasas de una a otra.';
-  if(!has('sg','cfg'))return 'En el menú de la inicial hay una opción para entrar a la configuración de la cuenta.';
-  if(!has('sg','seg'))return 'En el menú de la izquierda, una de las secciones se ocupa de proteger la cuenta.';
-  if(!has('sg','pc'))return 'Baja hasta Tus dispositivos. ¿Cuál de ellos no es tuyo de todos los días?';
-  if(!has('sg','an'))return 'En Actividad de seguridad reciente hay un acceso. Tus dispositivos son la notebook y un Motorola.';
-  if(!has('sg','pw'))return 'En Cómo accedes a Google está la contraseña. Tres o cuatro palabras sin relación, con algún número o signo.';
-  if(!has('sg','tfa'))return 'También en Cómo accedes a Google. El código aparece en la ventana después de enviarlo.';
+ hint(){if(!hs('ins'))return 'Arriba a la derecha está la inicial de la cuenta activa. Ábrela: ahí ves las dos cuentas y pasas de una a otra.';
+  if(!hs('cfg'))return 'En el menú de la inicial hay una opción para entrar a la configuración de la cuenta.';
+  if(!hs('seg'))return 'En el menú de la izquierda, una de las secciones se ocupa de proteger la cuenta.';
+  if(!hs('pc'))return 'Baja hasta Tus dispositivos. ¿Cuál de ellos no es tuyo de todos los días?';
+  if(!hs('an'))return 'En Actividad de seguridad reciente hay un acceso. Tus dispositivos son la notebook y un Motorola.';
+  if(!hs('pw'))return 'En Cómo accedes a Google está la contraseña. Tres o cuatro palabras sin relación, con algún número o signo.';
+  if(!hs('tfa'))return 'También en Cómo accedes a Google. El código aparece en la ventana después de enviarlo.';
   return S.app!=='mail'?'Gmail se abre desde los nueve puntos, al lado de la inicial.':MAIL.spam.ph?'El correo falso está en la carpeta Spam, a la izquierda. Ábrelo y usa Denunciar phishing en los tres puntos.':'Mira con atención la dirección de cada remitente. La opción para avisar está en los tres puntos del correo abierto.'},
  show(){const accO=$('.accm');
-  if(!has('sg','ins'))return accO?['#acc-ins','La institucional','left']:['#accBtn','Tu cuenta','left'];
-  if(!has('sg','cfg'))return accO?['#accMng','Aquí','left']:['#accBtn','Abre el menú de la cuenta','left'];
-  if(S.app!=='acc'&&!has('sg','tfa'))return accO?['#accMng','Aquí','left']:['#accBtn','Abre el menú de la cuenta','left'];
-  if(!has('sg','seg')||ACC.pg!=='seg'&&!has('sg','tfa'))return ['#anv-seg','Seguridad','right'];
-  if(!has('sg','pc'))return ['[data-dev=pc]','Cierra esta sesión','left'];
-  if(!has('sg','an'))return $('#anNo')?['#anNo','Aquí','top']:['#anRev','Revisa','left'];
-  if(!has('sg','pw'))return $('#pw1')?['#pw1','Escribe aquí','bottom']:['#rPw','Contraseña','top'];
-  if(!has('sg','tfa'))return $('#tfI')?['#tfI','El código','bottom']:$('#tfS')?['#tfS','Envía el código','bottom']:['#rTfa','Verificación en dos pasos','top'];
+  if(!hs('ins'))return accO?['#acc-ins','La institucional','left']:['#accBtn','Tu cuenta','left'];
+  if(!hs('cfg'))return accO?['#accMng','Aquí','left']:['#accBtn','Abre el menú de la cuenta','left'];
+  if(S.app!=='acc'&&!hs('tfa'))return accO?['#accMng','Aquí','left']:['#accBtn','Abre el menú de la cuenta','left'];
+  if(!hs('seg')||ACC.pg!=='seg'&&!hs('tfa'))return ['#anv-seg','Seguridad','right'];
+  if(!hs('pc'))return ['[data-dev=pc]','Cierra esta sesión','left'];
+  if(!hs('an'))return $('#anNo')?['#anNo','Aquí','top']:['#anRev','Revisa','left'];
+  if(!hs('pw'))return $('#pw1')?['#pw1','Escribe aquí','bottom']:['#rPw','Contraseña','top'];
+  if(!hs('tfa'))return $('#tfI')?['#tfI','El código','bottom']:$('#tfS')?['#tfS','Envía el código','bottom']:['#rTfa','Verificación en dos pasos','top'];
   if(S.app!=='mail')return $('.appsp')?['#apGm','Gmail','left']:['#appsBtn','Aplicaciones','left'];
   if(MAIL.open!=='ph'){if(MAIL.spam.ph&&MAIL.box!=='spam')return ['#mbSp','Está en Spam','right'];return ['[data-mo=ph]','Míralo con atención','bottom']}
   return $('.mm')?['#mRep','Aquí','left']:['#mMore','Más opciones','left']}};
+
+const hs=k=>['sg1','sg2','sg3'].some(id=>CH[id]&&CH[id].has(k));
+const SG1=Object.assign({},SEGIN,{id:'sg1',title:'Desafío 1 de 3: llega a la seguridad de tu cuenta',
+ intro:'<p>Para revisar la seguridad, primero tienes que estar en la cuenta correcta y encontrar dónde se configura.</p><p>Estos son tus mini desafíos:</p>',
+ items:[['ins','Trabaja con tu cuenta institucional'],['cfg','Entra a la configuración de tu cuenta institucional'],['seg','Encuentra dónde se revisa la seguridad de la cuenta',2]],
+ stage:{2:'Estás en la configuración de tu cuenta institucional. Busca dónde está la seguridad.'},
+ win:'¡Lo lograste! Estás en la página de Seguridad de tu cuenta institucional. Enseguida sigue el próximo desafío.'});
+const SG2=Object.assign({},SEGIN,{id:'sg2',title:'Desafío 2 de 3: cierra las puertas abiertas',
+ intro:'<p>Estás en Seguridad. Revisa cada recuadro de la página y deja la cuenta protegida.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>',
+ items:[['pc','Cierra la sesión que quedó abierta en la sala de profesores'],['pw','Cambia la contraseña por una frase larga'],['tfa','Activa la verificación en dos pasos'],['an','Revisa el acceso desconocido y avisa que no fuiste tú']],stage:{},
+ start:'Empieza por el recuadro que quieras: la actividad reciente, cómo accedes a Google o tus dispositivos.',
+ win:'¡Lo lograste! Cerraste la sesión olvidada, avisaste del acceso desconocido, la contraseña es fuerte y la verificación en dos pasos está activa.'});
+const SG3=Object.assign({},SEGIN,{id:'sg3',title:'Desafío 3 de 3: el correo falso',
+ intro:'<p>La cuenta quedó protegida. Ahora mira tu correo institucional: entre los mensajes hay uno que intenta engañarte.</p>',
+ items:[['ph','En Gmail, denuncia el correo falso sin tocar los verdaderos']],stage:{},
+ start:'Gmail se abre desde los nueve puntos, al lado de la inicial.',
+ win:'¡Lo lograste! Denunciaste el correo falso: imitaba a la dirección con un dominio parecido.'});
+function chPart(c){const st=chStep(c);const e0=st.enter;st.enter=()=>{e0();['sg1','sg2','sg3'].forEach(id=>{if(id!==c.id&&CH[id])CH[id].forEach(k=>CH[c.id].add(k))})};return st}
 IVA2.acc=[['.anav','Secciones de la cuenta','right','Cada sección agrupa una parte de la configuración de tu cuenta de Google: tus datos, la privacidad, la seguridad y con quién compartes.'],
  ['.amain','La página de la sección','left','Muestra la sección que elegiste. Cada recuadro abre una configuración.'],
  ['#accBtn','Cuenta','left','La inicial muestra de qué cuenta es esta configuración.']];
@@ -948,7 +966,9 @@ const TOURS={
 seg:{name:'Tu cuenta, el primer paso',start:()=>{B={added:true,act:'per'};ACC={pg:'home',pc:false,an:false,pw:false,tfa:false,pwAge:'hace 2 años'};MAIL={open:null,rep:{},spam:{},box:'in'};S.bt=[{app:'newtab'}];S.cur=0;go('newtab')},steps:[
  sStep('Abres el navegador de tu notebook y quedó activa tu cuenta personal, aunque la institucional también está abierta. Te llega un aviso de un nuevo acceso a tu cuenta institucional desde un teléfono que no es tuyo. Ayer usaste la computadora de la sala de profesores y no recuerdas haber cerrado la sesión. Además, en el correo hay un mensaje urgente "de la dirección" que pide tu contraseña.','Pasa a tu cuenta institucional, revisa su seguridad, cierra las sesiones que no son tuyas, cambia la contraseña, activa la verificación en dos pasos y denuncia el correo falso.'),
  iStep(IVS),
- chStep(SEGIN),
+ chPart(SG1),
+ chPart(SG2),
+ chPart(SG3),
  {h:()=>`<h3>Ahora en tu cuenta</h3><ol><li>Abre tu cuenta institucional en el navegador.</li><li>Toca tu foto de perfil, Gestionar tu cuenta de Google y, a la izquierda, Seguridad. También puedes entrar directo en myaccount.google.com/security-checkup.</li><li>Revisa los dispositivos con la sesión iniciada, la actividad reciente y la verificación en dos pasos.</li></ol><div class="g-note">Algunas opciones de las cuentas institucionales las define la administración. Si alguna no aparece o no se puede cambiar, no es un error tuyo: sigue con el resto.</div><p><a class="g-btn" href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir la revisión de seguridad</a></p>${FIN}`}]}
 };
 if(window.self!==window.top){const bn=document.querySelector('.banner .sp');const a=document.createElement('a');a.href=location.href;a.target='_blank';a.rel='noopener';a.textContent='Abrir en pantalla completa ↗';a.style.cssText='color:#fff;border:1px solid #fff8;border-radius:16px;padding:3px 12px;text-decoration:none;font-size:13px';bn.after(a)}
