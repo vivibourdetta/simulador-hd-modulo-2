@@ -319,6 +319,7 @@ body.onb #co{z-index:90}
 .mread{padding:12px 18px}.mtool{display:flex;gap:8px;align-items:center;margin-bottom:6px}.mtool .sp{flex:1}.mread h2{font-size:20px;font-weight:400}.mfrom small{color:var(--muted)}.mlink{color:#0b57d0;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){.accw,.mailw{flex-direction:column}.anav{width:auto;flex-direction:row;flex-wrap:wrap}.mside{display:none}.mrow b{width:90px}}
 #pzov{position:absolute;inset:0;z-index:45;background:rgba(5,66,143,.10);display:flex;align-items:flex-end;justify-content:center;padding:18px;cursor:pointer}#pzov div{background:#05428F;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:560px;font-family:Montserrat,Verdana,sans-serif;box-shadow:0 4px 14px #0003}
+button.dnav2{width:100%;text-align:left}button.dnav2:hover{background:#f1f3f4}button.dnav2.on:hover{background:#d3e3fd}
 </style>
 <script>
 /* SCORM 1.2: avisa a la plataforma el avance. Sin plataforma (GitHub) funciona igual y no guarda nada. */
@@ -844,23 +845,23 @@ function dlgTfa(){if(ACC.tfa){toast('La verificación en dos pasos ya está acti
  d.querySelector('#tfOk').onclick=()=>{if(d.querySelector('#tfI').value.replace(/\s/g,'')!=='482913'){toast('El código no coincide.');return}d.remove();ACC.tfa=true;render();emit('tfaOk')}}
 
 /* ===== Gmail ===== */
-let MAIL={open:null,rep:{},spam:{}};
+let MAIL={open:null,rep:{},spam:{},box:'in'};
 const MAILS={ins:[['ph','Dirección','direccion@docente-ceibal-edu.com','URGENTE: verifica tu cuenta hoy','Estimado docente: detectamos un problema con su cuenta institucional. Para no perder el acceso, ingrese su usuario y contraseña en el siguiente enlace antes de las 18 horas.',true],
   ['dir','Dirección','direccion@docente.ceibal.edu.uy','Reunión de profesores del jueves','Les recuerdo que el jueves a las 18 tenemos reunión en la sala de profesores. Traigan la planificación del período.'],
   ['coo','Coordinación','coordinacion@docente.ceibal.edu.uy','Planillas del primer período','Ya está compartida la carpeta con las planillas. Avísenme si alguno no puede abrirla.'],
   ['goo','Google','no-reply@accounts.google.com','Nuevo acceso a tu cuenta en Samsung Galaxy','Detectamos un nuevo acceso a tu cuenta desde un Samsung Galaxy (Android). Si no fuiste tú, revisa la actividad de tu cuenta en Seguridad.']],
  per:[['p1','Supermercado','ofertas@super.ejemplo','Ofertas de la semana','Esta semana, descuentos en frutas y verduras.'],['p2','Hermana','familia@gmail.com','Fotos del cumple','Te paso las fotos del sábado.']]};
-APPS.mail={tab:'Recibidos - Gmail',url:()=>'mail.google.com/mail/u/0/#inbox'+(MAIL.open?'/'+MAIL.open:''),h:()=>{const L=MAILS[B.act].filter(m=>!MAIL.rep[m[0]]&&!MAIL.spam[m[0]]);const o=MAIL.open&&MAILS[B.act].find(m=>m[0]===MAIL.open);
+APPS.mail={tab:'Recibidos - Gmail',url:()=>'mail.google.com/mail/u/0/#inbox'+(MAIL.open?'/'+MAIL.open:''),h:()=>{const inSp=MAIL.box==='spam';const L=MAILS[B.act].filter(m=>!MAIL.rep[m[0]]&&(inSp?MAIL.spam[m[0]]:!MAIL.spam[m[0]]));const o=MAIL.open&&MAILS[B.act].find(m=>m[0]===MAIL.open);
  const list=L.map(m=>`<button class="mrow${m[5]?' unr':''}" data-mo="${m[0]}"><b>${esc(m[1])}</b><span>${esc(m[3])}</span></button>`).join('')||'<p class="g-small" style="padding:12px">No hay correos.</p>';
- const read=o?`<div class="mread"><div class="mtool"><button class="btns" id="mBack">Volver</button><span class="sp"></span><button class="btns" id="mSpam">Marcar como spam</button><button class="ibtn" id="mMore" data-menu aria-label="Más opciones">⋮</button></div><h2>${esc(o[3])}</h2><p class="mfrom"><b>${esc(o[1])}</b> &lt;${esc(o[2])}&gt;<br><small>para mí</small></p><p>${esc(o[4])}</p>${o[0]==='ph'?'<p><a class="mlink" id="mLink" tabindex="0">Verificar mi cuenta</a></p>':''}</div>`:'';
- return `<div class="hdr" style="border:0">${ICO.mail(30)}<span class="tt">Gmail</span><span class="sp"></span>${appsBtn}${accBtn()}</div><div class="mailw"><div class="mside"><span class="dnav2 on">Recibidos</span><span class="dnav2">Destacados</span><span class="dnav2">Enviados</span><span class="dnav2">Spam</span></div><div class="mmain">${o?read:`<div class="mlist">${list}</div>`}</div></div>`},
+ const read=o?`<div class="mread"><div class="mtool"><button class="btns" id="mBack">Volver</button><span class="sp"></span>${inSp?'<button class="btns" id="mNoSpam">No es spam</button>':'<button class="btns" id="mSpam">Marcar como spam</button>'}<button class="ibtn" id="mMore" data-menu aria-label="Más opciones">⋮</button></div><h2>${esc(o[3])}</h2><p class="mfrom"><b>${esc(o[1])}</b> &lt;${esc(o[2])}&gt;<br><small>para mí</small></p><p>${esc(o[4])}</p>${o[0]==='ph'?'<p><a class="mlink" id="mLink" tabindex="0">Verificar mi cuenta</a></p>':''}</div>`:'';
+ return `<div class="hdr" style="border:0">${ICO.mail(30)}<span class="tt">Gmail</span><span class="sp"></span>${appsBtn}${accBtn()}</div><div class="mailw"><div class="mside"><button class="dnav2${inSp?'':' on'}" id="mbIn">Recibidos</button><span class="dnav2">Destacados</span><span class="dnav2">Enviados</span><button class="dnav2${inSp?' on':''}" id="mbSp">Spam${Object.keys(MAIL.spam).length?' ('+Object.keys(MAIL.spam).length+')':''}</button></div><div class="mmain">${o?read:`${inSp?'<p class="g-small" style="padding:10px 16px 0;margin:0">Spam: los correos que marcaste como spam.</p>':''}<div class="mlist">${list}</div>`}</div></div>`},
  b:()=>{$$('[data-mo]').forEach(b=>b.onclick=()=>{MAIL.open=b.dataset.mo;render();emit('mOpen_'+b.dataset.mo)});
-  const bk=$('#mBack');if(bk)bk.onclick=()=>{MAIL.open=null;render()};
+  const bk=$('#mBack');if(bk)bk.onclick=()=>{MAIL.open=null;render()};const bi=$('#mbIn');if(bi)bi.onclick=()=>{MAIL.box='in';MAIL.open=null;render()};const bs=$('#mbSp');if(bs)bs.onclick=()=>{MAIL.box='spam';MAIL.open=null;render();emit('mSpamBox')};const ns=$('#mNoSpam');if(ns)ns.onclick=()=>{delete MAIL.spam[MAIL.open];MAIL.open=null;MAIL.box='in';render();emit('mNoSpam')};
   const lk=$('#mLink');if(lk)lk.onclick=()=>emit('phLink');
   const sp=$('#mSpam');if(sp)sp.onclick=()=>{const k=MAIL.open;MAIL.spam[k]=1;MAIL.open=null;render();emit(k==='ph'?'phSpam':'spamWrong')};
   const mo=$('#mMore');if(mo)mo.onclick=e=>{e.stopPropagation();const m=addMenu('<button id="mRep">Denunciar phishing</button><button data-fk>Bloquear remitente</button><button data-fk>Imprimir</button>','mm',mo);
    m.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>toast('En este recorrido no usamos esta opción.'));
-   m.querySelector('#mRep').onclick=()=>{closeMenus();const k=MAIL.open;if(k==='ph'){MAIL.rep.ph=1;MAIL.open=null;render();emit('phRep')}else emit('repWrong')};emit('mMore')}}};
+   m.querySelector('#mRep').onclick=()=>{closeMenus();const k=MAIL.open;if(k==='ph'){MAIL.rep.ph=1;delete MAIL.spam.ph;MAIL.open=null;render();emit('phRep')}else emit('repWrong')};emit('mMore')}}};
 
 /* ===== Desafío del recorrido 2.2 ===== */
 const SEGIN={id:'sg',title:'Tu desafío',
@@ -893,7 +894,7 @@ const SEGIN={id:'sg',title:'Tu desafío',
   if(ev==='mOpen_dir'||ev==='mOpen_coo')o.msg='Este viene de docente.ceibal.edu.uy, el dominio real. Compáralo con los otros.';
   if(ev==='phLink')o.msg='Cuidado: ese enlace lleva a una página falsa que pide la contraseña. Si llegaras a escribirla, cámbiala enseguida.';
   if(ev==='spamWrong')o.msg='Ese correo viene del dominio real de la institución: no es falso. Lo puedes recuperar desde la carpeta Spam.';if(ev==='repWrong')o.msg='Ese correo viene del dominio real de la institución, docente.ceibal.edu.uy: no es falso. Compáralo con los otros.';
-  if(ev==='phSpam')o.msg='Lo mandaste a Spam. Para avisar que es un engaño, la opción es Denunciar phishing, en el menú de los tres puntos.';
+  if(ev==='phSpam')o.msg='Lo mandaste a Spam: ya no está en Recibidos. Pero para avisar que es un engaño que imita a la dirección, la opción es Denunciar phishing. Búscalo en la carpeta Spam, ábrelo y usa los tres puntos.';if(ev==='mSpamBox')o.msg='Aquí están los correos que marcaste como spam. Abre el que corresponda.';if(ev==='mNoSpam')o.msg='Volvió a Recibidos.';
   if(ev==='phRep'){o.done.push('ph');o.msg='¡Bien! Denunciaste el correo falso: imitaba a la dirección con un dominio parecido, con guiones y .com.';o.ok=1}
   return o},
  win:'¡Lo lograste! Trabajas con la cuenta institucional, cerraste las puertas abiertas, la contraseña es fuerte, la verificación en dos pasos está activa y denunciaste el correo falso.',
@@ -904,7 +905,7 @@ const SEGIN={id:'sg',title:'Tu desafío',
   if(!has('sg','an'))return 'En Actividad de seguridad reciente hay un acceso. Tus dispositivos son la notebook y un Motorola.';
   if(!has('sg','pw'))return 'En Cómo accedes a Google está la contraseña. Tres o cuatro palabras sin relación, con algún número o signo.';
   if(!has('sg','tfa'))return 'También en Cómo accedes a Google. El código aparece en la ventana después de enviarlo.';
-  return S.app!=='mail'?'Gmail se abre desde los nueve puntos, al lado de la inicial.':'Mira con atención la dirección de cada remitente. La opción para avisar está en los tres puntos del correo abierto.'},
+  return S.app!=='mail'?'Gmail se abre desde los nueve puntos, al lado de la inicial.':MAIL.spam.ph?'El correo falso está en la carpeta Spam, a la izquierda. Ábrelo y usa Denunciar phishing en los tres puntos.':'Mira con atención la dirección de cada remitente. La opción para avisar está en los tres puntos del correo abierto.'},
  show(){const accO=$('.accm');
   if(!has('sg','ins'))return accO?['#acc-ins','La institucional','left']:['#accBtn','Tu cuenta','left'];
   if(!has('sg','cfg'))return accO?['#accMng','Aquí','left']:['#accBtn','Abre el menú de la cuenta','left'];
@@ -915,7 +916,7 @@ const SEGIN={id:'sg',title:'Tu desafío',
   if(!has('sg','pw'))return $('#pw1')?['#pw1','Escribe aquí','bottom']:['#rPw','Contraseña','top'];
   if(!has('sg','tfa'))return $('#tfI')?['#tfI','El código','bottom']:$('#tfS')?['#tfS','Envía el código','bottom']:['#rTfa','Verificación en dos pasos','top'];
   if(S.app!=='mail')return $('.appsp')?['#apGm','Gmail','left']:['#appsBtn','Aplicaciones','left'];
-  if(MAIL.open!=='ph')return ['[data-mo=ph]','Míralo con atención','bottom'];
+  if(MAIL.open!=='ph'){if(MAIL.spam.ph&&MAIL.box!=='spam')return ['#mbSp','Está en Spam','right'];return ['[data-mo=ph]','Míralo con atención','bottom']}
   return $('.mm')?['#mRep','Aquí','left']:['#mMore','Más opciones','left']}};
 IVA2.acc=[['.anav','Secciones de la cuenta','right','Cada sección agrupa una parte de la configuración de tu cuenta de Google: tus datos, la privacidad, la seguridad y con quién compartes.'],
  ['.amain','La página de la sección','left','Muestra la sección que elegiste. Cada recuadro abre una configuración.'],
@@ -930,7 +931,7 @@ const IVS=[['.tstrip','Pestañas','bottom','Cada pestaña es una página abierta
  ['#accBtn','Cuenta de Google','left','La inicial muestra con qué cuenta estás trabajando. Al tocarla ves las cuentas abiertas, pasas de una a otra y entras a la configuración de la cuenta con Gestionar tu cuenta de Google.']];
 
 const TOURS={
-seg:{name:'Tu cuenta, el primer paso',start:()=>{B={added:true,act:'per'};ACC={pg:'home',pc:false,an:false,pw:false,tfa:false,pwAge:'hace 2 años'};MAIL={open:null,rep:{},spam:{}};S.bt=[{app:'newtab'}];S.cur=0;go('newtab')},steps:[
+seg:{name:'Tu cuenta, el primer paso',start:()=>{B={added:true,act:'per'};ACC={pg:'home',pc:false,an:false,pw:false,tfa:false,pwAge:'hace 2 años'};MAIL={open:null,rep:{},spam:{},box:'in'};S.bt=[{app:'newtab'}];S.cur=0;go('newtab')},steps:[
  sStep('Abres el navegador de tu notebook y quedó activa tu cuenta personal, aunque la institucional también está abierta. Te llega un aviso de un nuevo acceso a tu cuenta institucional desde un teléfono que no es tuyo. Ayer usaste la computadora de la sala de profesores y no recuerdas haber cerrado la sesión. Además, en el correo hay un mensaje urgente "de la dirección" que pide tu contraseña.','Pasa a tu cuenta institucional, revisa su seguridad, cierra las sesiones que no son tuyas, cambia la contraseña, activa la verificación en dos pasos y denuncia el correo falso.'),
  iStep(IVS),
  chStep(SEGIN),
