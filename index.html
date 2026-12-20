@@ -318,6 +318,7 @@ body.onb #co{z-index:90}
 .mlist{display:flex;flex-direction:column}.mrow{display:flex;gap:14px;padding:10px 16px;border-bottom:1px solid #f1f3f4;text-align:left;font-size:14px}.mrow b{width:130px;flex:none}.mrow:hover{background:#f2f6fc}.mrow.unr span{font-weight:600}
 .mread{padding:12px 18px}.mtool{display:flex;gap:8px;align-items:center;margin-bottom:6px}.mtool .sp{flex:1}.mread h2{font-size:20px;font-weight:400}.mfrom small{color:var(--muted)}.mlink{color:#0b57d0;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){.accw,.mailw{flex-direction:column}.anav{width:auto;flex-direction:row;flex-wrap:wrap}.mside{display:none}.mrow b{width:90px}}
+#pzov{position:absolute;inset:0;z-index:45;background:rgba(5,66,143,.10);display:flex;align-items:flex-end;justify-content:center;padding:18px;cursor:pointer}#pzov div{background:#05428F;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:560px;font-family:Montserrat,Verdana,sans-serif;box-shadow:0 4px 14px #0003}
 </style>
 <script>
 /* SCORM 1.2: avisa a la plataforma el avance. Sin plataforma (GitHub) funciona igual y no guarda nada. */
@@ -408,6 +409,8 @@ return {done:function(k){if(!DONE.has(k)){DONE.add(k);sync()}},lms:!!api}})();
 <div id="co" role="status"></div>
 <script>
 
+function pzOff(){const o=document.getElementById('pzov');if(o)o.remove()}
+function pzOn(){pzOff();const o=document.createElement('div');o.id='pzov';o.innerHTML='<div>El desafío está en pausa mientras conoces esta pantalla en la guía. Cuando termines, toca "Volver a los desafíos".</div>';o.onclick=()=>{hl('#ivX','Toca aquí para volver a los desafíos','left')};document.querySelector('main').append(o)}
 /* ===== motor ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const view=$('#view'),gBody=$('#gBody');
@@ -740,9 +743,9 @@ const IVA={drive:[['#dNew','Botón Nuevo','right','Crea documentos, hojas de cá
 const INTRO={cuenta:['drive'],copia:['doc']};
 const NAMES={drive:'Drive',doc:'Documentos'};
 function maybeIntro(a){if(!S.tour||!CH.cur)return;const w=CH.doneAt?3000-(Date.now()-CH.doneAt):0;if(w>0){setTimeout(()=>{if(S.app===a)maybeIntro(a)},w);return}const st=TOURS[S.tour].steps[S.step];if(!st||st.on!=='chDone'||CH.won)return;if(!(INTRO[S.tour]||[]).includes(a)||!IVA[a])return;CH.intro=CH.intro||new Set();if(CH.intro.has(a))return;CH.intro.add(a);
- const L=IVA[a];let i=0;gBody.innerHTML=`<p class="g-prog">Pausa en el desafío</p><h3>Conoce ${NAMES[a]}</h3><p class="g-prog" id="ivN"></p><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn alt" id="ivX">Ya lo conozco, volver a los desafíos</button></p>`;
- const back=()=>{CH.pause=false;hl();showStep();const p=CH.pend||CH.lastFb;CH.pend=null;if(p)fb(p[0],p[1])};const sh=()=>{const x=L[i];$('#ivN').textContent='Parte '+(i+1)+' de '+L.length;$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=i===0;$('#ivS').textContent=i===L.length-1?'Volver a los desafíos':'Siguiente'};
- $('#ivP').onclick=()=>{if(i>0){i--;sh()}};$('#ivS').onclick=()=>{if(i===L.length-1){back();return}i++;sh()};$('#ivX').onclick=back;CH.pause=true;sh()}
+ const L=IVA[a];let i=0;gBody.innerHTML=`<p class="g-prog">Pausa en el desafío</p><p class="g-small" style="margin:0 0 6px">El desafío queda en pausa mientras conoces esta pantalla. Cuando termines, toca "Volver a los desafíos".</p><h3>Conoce ${NAMES[a]}</h3><p class="g-prog" id="ivN"></p><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn" id="ivX">Volver a los desafíos</button></p>`;
+ const back=()=>{CH.pause=false;pzOff();hl();showStep();const p=CH.pend||CH.lastFb;CH.pend=null;if(p)fb(p[0],p[1])};const sh=()=>{const x=L[i];$('#ivN').textContent='Parte '+(i+1)+' de '+L.length;$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=i===0;$('#ivS').textContent=i===L.length-1?'Volver a los desafíos':'Siguiente'};
+ $('#ivP').onclick=()=>{if(i>0){i--;sh()}};$('#ivS').onclick=()=>{if(i===L.length-1){back();return}i++;sh()};$('#ivX').onclick=back;CH.pause=true;sh();pzOn()}
 const _go=go;go=function(a){const r=_go.apply(this,arguments);setTimeout(()=>maybeIntro(a),60);return r};
 /* desafío de formato: indagación con devolución */
 const TGT={t:'title',p1:'h1',p2:'h1',s1:'h2',s2:'h2',s3:'h2'},KS=['k1','k2','k3','k4','k5'];
@@ -777,9 +780,9 @@ iStep=function(L){return {h:()=>`<h3>Conoce la pantalla</h3><div id="ivD"></div>
 function sStep(sit,des){return {h:()=>`<h3>La situación</h3><p>${sit}</p><div class="g-des"><b>Tu desafío</b>${des}</div><p class="g-small">Primero vas a conocer la pantalla. Después, el desafío se divide en mini desafíos que se marcan solos a medida que los logras.</p><p><button class="g-btn" data-next>Conoce la pantalla</button></p>`}}
 const IVA2={},INTRO2={},NAMES2={};
 maybeIntro=function(a){if(!S.tour||!CH.cur)return;const w=CH.doneAt?3000-(Date.now()-CH.doneAt):0;if(w>0){setTimeout(()=>{if(S.app===a)maybeIntro(a)},w);return}const st=TOURS[S.tour].steps[S.step];if(!st||st.on!=='chDone'||CH.won)return;if(!(INTRO2[S.tour]||[]).includes(a)||!IVA2[a])return;CH.intro=CH.intro||new Set();if(CH.intro.has(a))return;CH.intro.add(a);
- const L=IVA2[a];let i=0;gBody.innerHTML=`<p class="g-prog">Pausa en el desafío</p><h3>Conoce ${NAMES2[a]}</h3><div id="ivD"></div><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn alt" id="ivX">Ya lo conozco, volver a los desafíos</button></p>`;
- const back=()=>{CH.pause=false;hl();showStep();const p=CH.pend||CH.lastFb;CH.pend=null;if(p)fb(p[0],p[1])};const sh=()=>{const x=L[i];$('#ivD').innerHTML=DOTS(i,L.length);$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=i===0;$('#ivS').textContent=i===L.length-1?'Volver a los desafíos':'Siguiente'};
- $('#ivP').onclick=()=>{if(i>0){i--;sh()}};$('#ivS').onclick=()=>{if(i===L.length-1){back();return}i++;sh()};$('#ivX').onclick=back;CH.pause=true;sh()};
+ const L=IVA2[a];let i=0;gBody.innerHTML=`<p class="g-prog">Pausa en el desafío</p><p class="g-small" style="margin:0 0 6px">El desafío queda en pausa mientras conoces esta pantalla. Cuando termines, toca "Volver a los desafíos".</p><h3>Conoce ${NAMES2[a]}</h3><div id="ivD"></div><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn" id="ivX">Volver a los desafíos</button></p>`;
+ const back=()=>{CH.pause=false;pzOff();hl();showStep();const p=CH.pend||CH.lastFb;CH.pend=null;if(p)fb(p[0],p[1])};const sh=()=>{const x=L[i];$('#ivD').innerHTML=DOTS(i,L.length);$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=i===0;$('#ivS').textContent=i===L.length-1?'Volver a los desafíos':'Siguiente'};
+ $('#ivP').onclick=()=>{if(i>0){i--;sh()}};$('#ivS').onclick=()=>{if(i===L.length-1){back();return}i++;sh()};$('#ivX').onclick=back;CH.pause=true;sh();pzOn()};
 
 /* ===== Módulo 2: cuenta, menú de la cuenta y aplicaciones ===== */
 AC.per.n='Cuenta personal';AC.ins.n='Cuenta institucional';
