@@ -320,6 +320,7 @@ body.onb #co{z-index:90}
 @media(max-width:700px){.accw,.mailw{flex-direction:column}.anav{width:auto;flex-direction:row;flex-wrap:wrap}.mside{display:none}.mrow b{width:90px}}
 #pzov{position:absolute;inset:0;z-index:45;background:rgba(5,66,143,.10);display:flex;align-items:flex-end;justify-content:center;padding:18px;cursor:pointer}#pzov div{background:#05428F;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:560px;font-family:Montserrat,Verdana,sans-serif;box-shadow:0 4px 14px #0003}
 button.dnav2{width:100%;text-align:left}button.dnav2:hover{background:#f1f3f4}button.dnav2.on:hover{background:#d3e3fd}
+.g-ivlast{background:#E6F6F4;border:1px solid #BFE6E1;border-left:4px solid var(--turq);padding:8px 10px;margin:6px 0 10px;font-size:14px;animation:chpop 1.2s ease}.g-ivlast .ivk{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#00756D}.g-ivlast p{margin:4px 0}
 </style>
 <script>
 /* SCORM 1.2: avisa a la plataforma el avance. Sin plataforma (GitHub) funciona igual y no guarda nada. */
@@ -772,12 +773,6 @@ function fmtHook(bs,t){if(S.tour!=='formato'||D.mode!=='raw')return;const ids=bs
 function styHL(ids,sty,name){return ()=>{const g=k=>D.blocks.find(b=>b.id===k);const k=ids.find(k=>g(k).type!==sty);if(!k)return null;
  if(!D.sel.includes(k))return ['#b-'+k,'Haz clic en esta línea'];if($('.stm'))return ['#st-'+sty,'Elige '+name,'right'];return ['#tbStyle','Abre el menú de estilos','bottom']}}
 /* ===== Módulo 2: estética común (redondeles, puntos de avance, la situación) ===== */
-const DOTS=(i,n)=>`<div class="pdots" aria-hidden="true">${Array.from({length:n},(_,k)=>`<span class="${k===i?'on':k<i?'ok':''}"></span>`).join('')}</div>`;
-liSort=function(L,nw){const ok=L.filter(x=>x.ok),no=L.filter(x=>!x.ok);return `<li class="chc">${ok.length} de ${L.length} ${L.length===1?'desafío logrado':'desafíos logrados'}</li>`+ok.concat(no).map(x=>{const n=nw&&nw[0]===x.k;return `<li class="chi${x.ok?' chok':''}${nw&&nw.includes(x.k)?' chnew':''}"><span class="ck" aria-hidden="true">${x.ok?'✓':''}</span><span>${x.t}</span></li>`+(n&&S.okMsg?`<li class="chmsg" aria-live="polite">${S.okMsg}</li>`:'')}).join('')};
-iStep=function(L){return {h:()=>`<h3>Conoce la pantalla</h3><div id="ivD"></div><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn alt" data-next>Ya la conozco, ir al desafío</button></p>`,
- enter:()=>{S.iv=0},hl:()=>{const x=L[Math.min(S.iv||0,L.length-1)];return [x[0],x[1],x[2]]},
- after:()=>{const sh=()=>{const x=L[S.iv];$('#ivD').innerHTML=DOTS(S.iv,L.length);$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=S.iv===0;$('#ivS').textContent=S.iv===L.length-1?'Empezar el desafío':'Siguiente'};
-  $('#ivP').onclick=()=>{if(S.iv>0){S.iv--;sh()}};$('#ivS').onclick=()=>{if(S.iv===L.length-1){next();return}S.iv++;sh()};sh()}}};
 function sStep(sit,des){return {h:()=>`<h3>La situación</h3><p>${sit}</p><div class="g-des"><b>Tu desafío</b>${des}</div><p class="g-small">Primero vas a conocer la pantalla. Después, el desafío se divide en mini desafíos que se marcan solos a medida que los logras.</p><p><button class="g-btn" data-next>Conoce la pantalla</button></p>`}}
 const IVA2={},INTRO2={},NAMES2={};
 maybeIntro=function(a){if(!S.tour||!CH.cur)return;const w=CH.doneAt?3000-(Date.now()-CH.doneAt):0;if(w>0){setTimeout(()=>{if(S.app===a)maybeIntro(a)},w);return}const st=TOURS[S.tour].steps[S.step];if(!st||st.on!=='chDone'||CH.won)return;if(!(INTRO2[S.tour]||[]).includes(a)||!IVA2[a])return;CH.intro=CH.intro||new Set();if(CH.intro.has(a))return;CH.intro.add(a);
@@ -929,6 +924,25 @@ const IVS=[['.tstrip','Pestañas','bottom','Cada pestaña es una página abierta
  ['.url','Barra de direcciones','bottom','Muestra la dirección de la página en la que estás. Mirarla te ayuda a saber dónde estás, y también a detectar páginas falsas.'],
  ['#appsBtn','Aplicaciones','left','Los nueve puntos abren las aplicaciones de la cuenta activa: Gmail, Drive, Documentos y la configuración de la Cuenta, entre otras.'],
  ['#accBtn','Cuenta de Google','left','La inicial muestra con qué cuenta estás trabajando. Al tocarla ves las cuentas abiertas, pasas de una a otra y entras a la configuración de la cuenta con Gestionar tu cuenta de Google.']];
+
+/* ===== común a los simuladores: puntos de avance, redondeles y pausa para conocer una pantalla ===== */
+const DOTS=(i,n)=>`<div class="pdots" aria-hidden="true">${Array.from({length:n},(_,k)=>`<span class="${k===i?'on':k<i?'ok':''}"></span>`).join('')}</div>`;
+liSort=function(L,nw){const ok=L.filter(x=>x.ok),no=L.filter(x=>!x.ok);return `<li class="chc">${ok.length} de ${L.length} ${L.length===1?'desafío logrado':'desafíos logrados'}</li>`+ok.concat(no).map(x=>{const n=nw&&nw[0]===x.k;return `<li class="chi${x.ok?' chok':''}${nw&&nw.includes(x.k)?' chnew':''}"><span class="ck" aria-hidden="true">${x.ok?'✓':''}</span><span>${x.t}</span></li>`+(n&&S.okMsg?`<li class="chmsg" aria-live="polite">${S.okMsg}</li>`:'')}).join('')};
+iStep=function(L){return {h:()=>`<h3>Conoce la pantalla</h3><div id="ivD"></div><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn alt" data-next>Ya la conozco, ir al desafío</button></p>`,
+ enter:()=>{S.iv=0},hl:()=>{const x=L[Math.min(S.iv||0,L.length-1)];return [x[0],x[1],x[2]]},
+ after:()=>{const sh=()=>{const x=L[S.iv];$('#ivD').innerHTML=DOTS(S.iv,L.length);$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=S.iv===0;$('#ivS').textContent=S.iv===L.length-1?'Empezar el desafío':'Siguiente'};
+  $('#ivP').onclick=()=>{if(S.iv>0){S.iv--;sh()}};$('#ivS').onclick=()=>{if(S.iv===L.length-1){next();return}S.iv++;sh()};sh()}}};
+maybeIntro=function(a){const SRC=typeof INTRO2!=='undefined'?[INTRO2,IVA2,NAMES2]:[INTRO,IVA,NAMES];const [IN,IA,NM]=SRC;
+ if(!S.tour||!CH.cur)return;const w=CH.doneAt?3000-(Date.now()-CH.doneAt):0;if(w>0){setTimeout(()=>{if(S.app===a)maybeIntro(a)},w);return}
+ const st=TOURS[S.tour].steps[S.step];if(!st||st.on!=='chDone'||CH.won)return;if(!(IN[S.tour]||[]).includes(a)||!IA[a])return;CH.intro=CH.intro||new Set();if(CH.intro.has(a))return;CH.intro.add(a);
+ const L=IA[a],n=L.length;let i=0;
+ const fin=last=>{CH.pause=false;pzOff();showStep();const p=CH.pend||CH.lastFb;CH.pend=null;if(p)fb(p[0],p[1]);
+  if(last){const x=L[n-1];const h=gBody.querySelector('.g-prog');const box=`<div class="g-ivlast"><b class="ivk">Conoce ${NM[a]}</b>${DOTS(n-1,n)}<p><b>${x[1]}.</b> ${x[3]}</p><p class="g-small">Listo, ya conoces esta pantalla. Sigue con tus desafíos.</p></div>`;if(h)h.insertAdjacentHTML('afterend',box);else gBody.insertAdjacentHTML('afterbegin',box);hl(x[0],x[1],x[2]);setTimeout(()=>{if(!CH.pause)runHL()},4000)}};
+ if(n<2){fin(true);return}
+ gBody.innerHTML=`<p class="g-prog">Pausa en el desafío</p><p class="g-small" style="margin:0 0 6px">Antes de seguir, conoce esta pantalla. Al terminar, aparecen tus desafíos.</p><h3>Conoce ${NM[a]}</h3><div id="ivD"></div><p id="ivT"></p><p><button class="g-btn alt" id="ivP">Anterior</button> <button class="g-btn" id="ivS">Siguiente</button></p><p><button class="g-btn alt" id="ivK">Saltar la explicación</button></p>`;
+ const sh=()=>{const x=L[i];$('#ivD').innerHTML=DOTS(i,n);$('#ivT').innerHTML='<b>'+x[1]+'.</b> '+x[3];hl(x[0],x[1],x[2]);$('#ivP').disabled=i===0};
+ $('#ivP').onclick=()=>{if(i>0){i--;sh()}};$('#ivS').onclick=()=>{i++;if(i>=n-1){fin(true);return}sh()};$('#ivK').onclick=()=>fin(false);CH.pause=true;sh();pzOn()};
+pzOn=function(){pzOff();const o=document.createElement('div');o.id='pzov';o.innerHTML='<div>El desafío está en pausa mientras conoces esta pantalla en la guía. Sigue con Siguiente o salta la explicación.</div>';o.onclick=()=>{hl('#ivS','Sigue aquí','left')};document.querySelector('main').append(o)};
 
 const TOURS={
 seg:{name:'Tu cuenta, el primer paso',start:()=>{B={added:true,act:'per'};ACC={pg:'home',pc:false,an:false,pw:false,tfa:false,pwAge:'hace 2 años'};MAIL={open:null,rep:{},spam:{},box:'in'};S.bt=[{app:'newtab'}];S.cur=0;go('newtab')},steps:[
