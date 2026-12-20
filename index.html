@@ -930,7 +930,7 @@ const SG3=Object.assign({},SEGIN,{id:'sg3',title:'Desafío 3 de 3: el correo fal
  items:[['ph','En Gmail, denuncia el correo falso sin tocar los verdaderos']],stage:{},
  start:'Gmail se abre desde los nueve puntos, al lado de la inicial.',
  win:'¡Lo lograste! Denunciaste el correo falso: imitaba a la dirección con un dominio parecido.'});
-function chPart(c){const st=chStep(c);const e0=st.enter;st.enter=()=>{e0();['sg1','sg2','sg3'].forEach(id=>{if(id!==c.id&&CH[id])CH[id].forEach(k=>CH[c.id].add(k))})};return st}
+function chPart(c){const r0=c.react;c.react=function(ev){const o=r0.call(this,ev)||{};const own=c.items.map(i=>i[0]);const ext=(o.done||[]).filter(k=>!own.includes(k));if(ext.length){ext.forEach(k=>CH[c.id].add(k));o.done=o.done.filter(k=>own.includes(k));o.msg=(o.msg?o.msg+' ':'')+'Eso es parte de un desafío que viene más adelante y ya queda resuelto. Sigue con el de ahora.'}return o};const st=chStep(c);const e0=st.enter,a0=st.after;st.enter=()=>{e0();['sg1','sg2','sg3'].forEach(id=>{if(id!==c.id&&CH[id])CH[id].forEach(k=>CH[c.id].add(k))})};st.after=()=>{a0();const d=CH[c.id];if(CH.won!==c.id&&c.items.every(i=>d.has(i[0]))){CH.won=c.id;fb('Este ya lo resolviste antes. '+c.win,'ok');setTimeout(()=>emit('chDone'),2400)}};return st}
 IVA2.acc=[['.anav','Secciones de la cuenta','right','Cada sección agrupa una parte de la configuración de tu cuenta de Google: tus datos, la privacidad, la seguridad y con quién compartes.'],
  ['.amain','La página de la sección','left','Muestra la sección que elegiste. Cada recuadro abre una configuración.'],
  ['#accBtn','Cuenta','left','La inicial muestra de qué cuenta es esta configuración.']];
