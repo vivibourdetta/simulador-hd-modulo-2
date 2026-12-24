@@ -704,7 +704,7 @@ const CU={id:'cu',title:'Tu desafío',
   return $('.accm')?['#acc-ins','La institucional','left']:['#accBtn','Vuelve a la institucional']}};
 const CP={id:'cp',title:'Tu desafío',
  intro:`<p>En la unidad 1.4 del aula hay dos enlaces a la plantilla de la secuencia: con formato y sin formato, para quien quiera practicar los estilos. Elige uno. Necesitas tu propia copia, con un nombre que reconozcas, y saber dónde quedó.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>`,
- items:[['cp','Haz tu copia de la plantilla'],['nm','Ponle de nombre "Mi secuencia didáctica"',2],['ub','Averigua dónde quedó guardada',2],['dr','Encuéntrala en Drive',3]],
+ items:[['cp','Haz tu copia de la plantilla'],['nm','Ponle de nombre "Mi secuencia didáctica"',2],['ub','Averigua en qué carpeta de Drive quedó guardada tu copia',2],['dr','Encuéntrala en Drive',3]],
  stage:{2:'Ya tienes tu copia abierta en Documentos. Nuevos desafíos sobre tu copia.',3:'Último desafío: búscala desde Drive.'},
  start:'La cuenta activa es la institucional (la I, arriba a la derecha). Busca el enlace en el aula.',
  react(ev){const o={done:[]};
@@ -892,10 +892,10 @@ APPS.mail={tab:'Recibidos - Gmail',url:()=>'mail.google.com/mail/u/0/#inbox'+(MA
 /* ===== Desafío del recorrido 2.2 ===== */
 const SEGIN={id:'sg',title:'Tu desafío',
  intro:`<p>Trabajas con la cuenta institucional. Revisa su seguridad y deja cerradas las puertas por donde alguien podría entrar.</p><p>Estos son tus mini desafíos. Resuélvelos en el orden que quieras:</p>`,
- items:[['ins','Trabaja con tu cuenta institucional'],['cfg','Entra a la configuración de tu cuenta institucional'],
+ items:[['ins','Asegúrate de estar en tu cuenta institucional'],['cfg','Entra a la configuración de tu cuenta institucional'],
   ['seg','Encuentra dónde se revisa la seguridad de la cuenta',2],
   ['pc','Cierra la sesión que quedó abierta en la sala de profesores',3],['an','Revisa el acceso desconocido y avisa que no fuiste tú',3],['pw','Cambia la contraseña por una frase larga',3],['tfa','Activa la verificación en dos pasos',3],
-  ['ph','En Gmail, denuncia el correo falso sin tocar los verdaderos',4]],
+  ['ph','En Gmail, denuncia el correo falso sin denunciar los verdaderos',4]],
  stage:{2:'Estás en la configuración de tu cuenta institucional. Busca dónde está la seguridad.',3:'Estás en Seguridad. Nuevos desafíos: revisa cada parte de la página.',4:'La cuenta quedó protegida. Último desafío: mira el correo.'},
  start:'Empieza mirando arriba a la derecha: ¿con qué cuenta estás trabajando?',
  react(ev){const o={done:[]};
@@ -948,7 +948,7 @@ const SEGIN={id:'sg',title:'Tu desafío',
 const hs=k=>['sg1','sg2','sg3'].some(id=>CH[id]&&CH[id].has(k));
 const SG1=Object.assign({},SEGIN,{id:'sg1',title:'Desafío 1 de 3: llega a la seguridad de tu cuenta',
  intro:'<p>Para revisar la seguridad, primero tienes que estar en la cuenta correcta y encontrar dónde se configura.</p><p>Estos son tus mini desafíos:</p>',
- items:[['ins','Trabaja con tu cuenta institucional'],['cfg','Entra a la configuración de tu cuenta institucional'],['seg','Encuentra dónde se revisa la seguridad de la cuenta',2]],
+ items:[['ins','Asegúrate de estar en tu cuenta institucional'],['cfg','Entra a la configuración de tu cuenta institucional'],['seg','Encuentra dónde se revisa la seguridad de la cuenta',2]],
  stage:{2:'Estás en la configuración de tu cuenta institucional. Busca dónde está la seguridad.'},
  win:'¡Lo lograste! Estás en la página de Seguridad de tu cuenta institucional. Enseguida sigue el próximo desafío.'});
 const SG2=Object.assign({},SEGIN,{id:'sg2',title:'Desafío 2 de 3: cierra las puertas abiertas',
@@ -958,7 +958,7 @@ const SG2=Object.assign({},SEGIN,{id:'sg2',title:'Desafío 2 de 3: cierra las pu
  win:'¡Lo lograste! Cerraste la sesión olvidada, avisaste del acceso desconocido, la contraseña es fuerte y la verificación en dos pasos está activa.'});
 const SG3=Object.assign({},SEGIN,{id:'sg3',title:'Desafío 3 de 3: el correo falso',
  intro:'<p>La cuenta quedó protegida. Ahora mira tu correo institucional: entre los mensajes hay uno que intenta engañarte.</p>',
- items:[['ph','En Gmail, denuncia el correo falso sin tocar los verdaderos']],stage:{},
+ items:[['ph','En Gmail, denuncia el correo falso sin denunciar los verdaderos']],stage:{},
  start:'Gmail se abre desde los nueve puntos, al lado de la inicial.',
  win:'¡Lo lograste! Denunciaste el correo falso: imitaba a la dirección con un dominio parecido.'});
 function chPart(c){const r0=c.react;c.react=function(ev){const o=r0.call(this,ev)||{};const own=c.items.map(i=>i[0]);const ext=(o.done||[]).filter(k=>!own.includes(k));if(ext.length){ext.forEach(k=>CH[c.id].add(k));o.done=o.done.filter(k=>own.includes(k));o.msg=(o.msg?o.msg+' ':'')+'Eso es parte de un desafío que viene más adelante y ya queda resuelto. Sigue con el de ahora.'}return o};const st=chStep(c);const e0=st.enter,a0=st.after;st.enter=()=>{e0();['sg1','sg2','sg3'].forEach(id=>{if(id!==c.id&&CH[id])CH[id].forEach(k=>CH[c.id].add(k))})};st.after=()=>{a0();const d=CH[c.id];if(CH.won!==c.id&&c.items.every(i=>d.has(i[0]))){CH.won=c.id;fb('Este ya lo resolviste antes. '+c.win,'ok');setTimeout(()=>emit('chDone'),2400)}};return st}
@@ -1118,21 +1118,21 @@ const carShow={main:()=>DV.cur!=='root'?['#dvRoot','Vuelve a Mi unidad']:$('.men
  at:(id,t)=>{const x=DV.it[id];if(DV.cur!==x.p&&DV.q==null)return ['#dvRoot','Está en Mi unidad'];return DV.sel===id?['#dvTb',t,'bottom']:[`.dvr[data-id="${id}"]`,'Selecciónalo','bottom']}};
 const CR1={id:'cr1',title:'Desafío 1 de 3: arma la carpeta',
  intro:'<p>Tu Mi unidad está desordenada. Primero arma el lugar donde va a vivir la secuencia.</p><p>Estos son tus mini desafíos:</p>',
- items:[['main','Crea la carpeta de la secuencia: Matemática 8º - Gráficos - 2027'],['subs','Dentro, crea 01 Planificación, 02 Materiales de consulta, 03 Para estudiantes y 04 Evaluación',2]],
+ items:[['main','Crea la carpeta de la secuencia: Matemática 8º - Gráficos - 2027'],['subs','Dentro de la carpeta que acabas de crear, crea las subcarpetas 01 Planificación, 02 Materiales de consulta, 03 Para estudiantes y 04 Evaluación',2]],
  stage:{2:'La carpeta ya existe. Ábrela con doble clic y crea adentro las subcarpetas.'},start:'Mira Mi unidad: ¿cuántos archivos parecidos hay? Empieza por la carpeta.',react:carReact,
  win:'¡Lo lograste! La carpeta de la secuencia tiene sus cuatro subcarpetas. Enseguida sigue el próximo desafío.',
  hint(){if(!CK.main())return 'Con ＋ Nuevo, Nueva carpeta. El nombre lleva tres partes separadas por guiones: asignatura y grado, tema y año.';return 'Abre la carpeta de la secuencia con doble clic y repite ＋ Nuevo, Nueva carpeta para cada subcarpeta. El número al inicio las ordena.'},
  show(){return !CK.main()?carShow.main():carShow.subs()}};
 const CR2={id:'cr2',title:'Desafío 2 de 3: pon en orden los archivos',
  intro:'<p>Hay tres versiones de la misma actividad, un documento con nombre de copia y archivos sueltos. Cada uno tiene que quedar donde corresponde, con un nombre que diga qué es.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>',
- items:[['ver','Quédate con la versión más reciente de la actividad y manda las viejas a la papelera'],['nom','Ponle a esa actividad un nombre que diga qué es'],['seq','Lleva tu secuencia a 01 Planificación con el nombre Mi secuencia didáctica'],['ubi','Ubica la actividad, la rúbrica y el artículo en su subcarpeta'],['clean','Que nada se llame "Sin título"']],stage:{},
+ items:[['ver','Quédate con la versión más reciente de la actividad y manda las viejas a la papelera'],['nom','Ponle a la actividad que quedó un nombre que diga qué es'],['seq','Cambia el nombre de la copia de la plantilla por Mi secuencia didáctica y lleva el documento a la carpeta 01 Planificación'],['ubi','Lleva la actividad, la rúbrica y el artículo, cada uno a su subcarpeta'],['clean','Que nada se llame "Sin título"']],stage:{},
  start:'Mira la columna Última modificación: ¿cuál de las tres actividades es la última?',react:carReact,
  win:'¡Lo lograste! Una sola versión de la actividad, nombres que dicen qué es cada cosa y cada archivo en su lugar.',
  hint(){const d=CH.cr2||new Set();if(!d.has('ver'))return 'Compara la columna Última modificación de las tres actividades. Las más viejas se mandan a la papelera con clic derecho.';if(!d.has('nom'))return 'Clic derecho sobre la actividad que quedó, Cambiar nombre. Por ejemplo: Clase 01 - Actividad gráficos.';if(!d.has('seq'))return 'Clic derecho sobre la copia de la secuencia: Cambiar nombre y Organizar, Mover.';if(!d.has('ubi'))return 'Para cada archivo, piensa quién lo usa: el grupo, tú para preparar la clase o tú para evaluar. Clic derecho, Organizar, Mover.';return 'Busca la carpeta que se llama Carpeta sin título: está vacía.'},
  show(){const d=CH.cr2||new Set();if(!d.has('ver'))return carShow.at(DV.it.a1.tr?'a2':'a1','Mover a la papelera');if(!d.has('nom'))return carShow.at('a3','Cambiar nombre');if(!d.has('seq'))return carShow.at('mis','Cambiar nombre o Mover');if(!d.has('ubi')){const id=['a3','rub','pdf'].find(i=>{const k={a3:'est',rub:'eva',pdf:'mat'}[i];const s=CAR.sub(k);return !s||DV.it[i].p!==s.id});return carShow.at(id,'Mover')}return carShow.at('st','Mover a la papelera o cambiar nombre')}};
 const CR3={id:'cr3',title:'Desafío 3 de 3: encuéntrala rápido',
  intro:'<p>La carpeta está en orden. Ahora haz que sea fácil de reconocer y de encontrar.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>',
- items:[['col','Dale un color distinto a 03 Para estudiantes y a 04 Evaluación'],['bus','Encuentra tu secuencia con el buscador, sin recorrer carpetas'],['sc','Pon un acceso directo a la carpeta de la secuencia dentro de Cursos 2027']],stage:{},
+ items:[['col','Dales un color distinto a las subcarpetas 03 Para estudiantes y 04 Evaluación'],['bus','Encuentra Mi secuencia didáctica con el buscador, sin abrir carpetas'],['sc','Crea un acceso directo a la carpeta Matemática 8º - Gráficos - 2027 dentro de la carpeta Cursos 2027']],stage:{},
  start:'El color, el acceso directo y el buscador están a un clic derecho o arriba de todo.',react:carReact,
  win:'¡Lo lograste! La carpeta se reconoce de un vistazo, el buscador la encuentra y el acceso directo la acerca a Cursos 2027 sin duplicarla.',
  hint(){const d=CH.cr3||new Set();if(!d.has('col'))return 'Clic derecho sobre la subcarpeta, Organizar, y elige un color.';if(!d.has('bus'))return 'Escribe parte del nombre de tu secuencia en Buscar en Drive y presiona Enter.';return 'Clic derecho sobre la carpeta de la secuencia, Organizar, Añadir acceso directo, y elige Cursos 2027.'},
@@ -1158,14 +1158,14 @@ const comReact=function(ev){const o={};const L=DV.last||{};const id=L.id,x=DV.it
 const comShow=(id,lb)=>{if(DV.dlg&&DV.dlg.k==='sh')return DV.dlg.id===id?['.shd','Revisa aquí','left']:['#shDone','Cierra este cuadro','left'];const x=DV.it[id];if(DV.cur!==x.p){const tgt=dvPath(x.p).map(y=>y.id);const step=tgt.find(t=>!dvPath(DV.cur).map(y=>y.id).includes(t));if(DV.cur!=='root'&&!tgt.includes(DV.cur))return ['#dvRoot','Vuelve a Mi unidad'];return [`.dvr[data-id="${step||x.p}"]`,'Ábrela con doble clic','bottom']}return DV.sel===id?['#dvSh','Compartir','bottom']:[`.dvr[data-id="${id}"]`,lb||'Selecciónala','bottom']};
 const CM1={id:'cm1',title:'Desafío 1 de 2: el grupo ve solo lo suyo',
  intro:'<p>Ayer compartiste con el grupo la carpeta principal, y alguien dejó 04 Evaluación abierta con el enlace.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>',
- items:[['q','Quita al grupo de la carpeta principal'],['p3','Comparte 03 Para estudiantes con el grupo como Lector'],['p4','Deja 04 Evaluación restringida y sin compartir']],stage:{},
+ items:[['q','Quita al grupo 8º A - Matemática de la carpeta Matemática 8º - Gráficos - 2027'],['p3','Comparte la subcarpeta 03 Para estudiantes con el grupo como Lector'],['p4','Deja la subcarpeta 04 Evaluación restringida y sin compartir']],stage:{},
  start:'El ícono 👥 marca lo que está compartido. Selecciona una carpeta y toca Compartir.',react:comReact,
  win:'¡Lo lograste! El grupo ve solo 03 Para estudiantes y 04 Evaluación quedó cerrada.',
  hint(){const d=CH.cm1||new Set();if(!d.has('q'))return 'Selecciona la carpeta principal, Compartir, y en el rol del grupo elige Quitar acceso.';if(!d.has('p3'))return 'Abre la carpeta principal, selecciona 03 Para estudiantes, Compartir. Escribe Grupo y elige el rol Lector.';return 'En 04 Evaluación, Compartir: en Acceso general elige Restringido.'},
  show(){const d=CH.cm1||new Set();return !d.has('q')?comShow('m'):!d.has('p3')?comShow('s3'):comShow('s4')}};
 const CM2={id:'cm2',title:'Desafío 2 de 2: una colega y la comprobación',
  intro:'<p>Ana Suárez, de Historia, va a leer tu secuencia y dejarte aportes, sin cambiar el texto. Después, comprueba que la evaluación no la vea nadie más.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>',
- items:[['ana','Comparte solo Mi secuencia didáctica con Ana, con el rol justo'],['chk','Comprueba en Compartir de 04 Evaluación que solo tienes acceso tú']],stage:{},
+ items:[['ana','Comparte con Ana el documento Mi secuencia didáctica, no la carpeta, con el rol justo'],['chk','Abre Compartir en 04 Evaluación y comprueba que solo tú tienes acceso']],stage:{},
  start:'Mi secuencia didáctica está en 01 Planificación.',react:comReact,
  win:'¡Lo lograste! Ana puede comentar tu secuencia sin cambiarla, y comprobaste quién tiene acceso a la evaluación.',
  hint(){const d=CH.cm2||new Set();if(!d.has('ana'))return 'Abre 01 Planificación, selecciona Mi secuencia didáctica y toca Compartir. Escribe Ana. ¿Qué rol le deja comentar sin cambiar el texto?';return 'Selecciona 04 Evaluación y abre Compartir: mira la lista de personas y el acceso general.'},
@@ -1241,7 +1241,7 @@ const colReact=function(ev){const o={};
  o.done=Object.keys(CKD).filter(k=>CKD[k]());if(o.msg==='')delete o.msg;return o};
 const CL1={id:'cl1',title:'Desafío 1 de 3: recupera la síntesis',
  intro:'<p>Ayer, al editar, se borró sin querer la síntesis de la clase 1. Hoy Ana agregó un recurso en el desarrollo. Necesitas la síntesis de vuelta sin perder lo de Ana.</p><p>Estos son tus mini desafíos:</p>',
- items:[['hist','Encuentra en el historial la versión en la que estaba la síntesis'],['rec','Recupera la síntesis sin perder el recurso que agregó Ana',2]],
+ items:[['hist','En el historial de versiones, encuentra la versión en la que todavía estaba la síntesis de la clase 1'],['rec','Recupera la síntesis de la clase 1 sin perder el recurso que agregó Ana',2]],
  stage:{2:'Encontraste la versión. Ahora recupera solo la síntesis.'},start:'Mira el documento: ¿qué falta en la clase 1?',react:colReact,
  win:'¡Lo lograste! La síntesis volvió y el recurso de Ana sigue en el documento. Enseguida sigue el próximo desafío.',
  hint(){if(!CKD.hist())return 'El historial se abre con el reloj de arriba a la derecha, o en Archivo, Historial de versiones.';return CD.hv?'En la versión de ayer, copia el párrafo de la síntesis. Restaurar la versión entera borraría lo de Ana.':'Pega el párrafo en la línea Síntesis de la clase 1.'},
@@ -1255,7 +1255,7 @@ const CL2={id:'cl2',title:'Desafío 2 de 3: responde a Ana',
  show(){const d=CH.cl2||new Set();if(CD.hv)return ['#hvBack','Vuelve al documento','bottom'];if(!d.has('rsp'))return ['#c1In','Responde aquí','left'];if(!d.has('res'))return ['#c1Res','Resolver','left'];return ['#sgOk','Aceptar o rechazar','left']}};
 const CL3={id:'cl3',title:'Desafío 3 de 3: pide una revisión y guarda la versión',
  intro:'<p>Quieres que Ana revise la síntesis de la clase 1 y, cuando quede lista, guardar esta versión con un nombre.</p><p>Estos son tus mini desafíos, en el orden que quieras:</p>',
- items:[['men','En la síntesis, deja un comentario que mencione a Ana con @'],['asg','Asígnale ese comentario como tarea'],['ver','Ponle nombre a la versión actual']],stage:{},
+ items:[['men','En la síntesis de la clase 1, deja un comentario que mencione a Ana con @'],['asg','Asígnale ese comentario como tarea'],['ver','Ponle nombre a la versión actual']],stage:{},
  start:'Para comentar, haz clic en el párrafo y usa Agregar comentario.',react:colReact,
  win:'¡Lo lograste! Ana tiene su tarea en el mismo documento y la versión quedó con nombre.',
  hint(){const d=CH.cl3||new Set();if(!d.has('men')||!d.has('asg'))return CD.nc?'Escribe @ y elige a Ana de la lista. Después marca Asignar a Ana Suárez.':'Haz clic en el párrafo de la síntesis y toca Agregar comentario.';return 'Archivo, Historial de versiones, Asignar nombre a la versión actual.'},
@@ -1287,15 +1287,15 @@ seg:{name:'Tu cuenta, el primer paso',start:()=>{B={added:true,act:'per'};ACC={p
 car:{name:'La carpeta de tu secuencia didáctica',start:carStart,steps:[
  sStep('Vas a preparar una secuencia de Matemática de 8º sobre gráficos. Abres Drive con tu cuenta institucional y encuentras todo suelto en Mi unidad: tu copia de la plantilla con el nombre que le puso Google, tres versiones de la misma actividad, una rúbrica, un artículo y una carpeta sin título.','Arma la carpeta de la secuencia con sus cuatro subcarpetas, quédate con una sola versión de la actividad, ponle a cada cosa un nombre que diga qué es, ubica cada archivo donde corresponde y deja la carpeta fácil de encontrar.'),
  iStep(IVDV),chPartG(CR1,GCR),chPartG(CR2,GCR),chPartG(CR3,GCR),
- {h:()=>`<h3>Ahora en tu Drive</h3><ol><li>Abre Drive con tu cuenta institucional.</li><li>Crea la carpeta de tu secuencia con asignatura y grado, tema y año, y adentro las cuatro subcarpetas.</li><li>Mueve Mi secuencia didáctica a 01 Planificación.</li></ol><div class="g-note">Lo haces en la unidad 2.7, con tu propia secuencia.</div><p><a class="g-btn" href="https://drive.google.com" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir Drive</a></p>${FIN}`}]},
+ {h:()=>`<h3>Después, en tu Drive</h3><ol><li>Abre Drive con tu cuenta institucional.</li><li>Crea la carpeta de tu secuencia con asignatura y grado, tema y año, y adentro las cuatro subcarpetas.</li><li>Mueve Mi secuencia didáctica a 01 Planificación.</li></ol><div class="g-note">Ahora no hace falta. Lo vas a hacer en la unidad 2.7, con tu propia secuencia.</div><p><a class="g-btn" href="https://drive.google.com" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir Drive</a></p>${FIN}`}]},
 com:{name:'Compartir sin perder el control',start:comStart,steps:[
  sStep('La carpeta de tu secuencia de Matemática 8º ya está ordenada. Ayer, con poco tiempo, la compartiste entera con el grupo, y alguien dejó 04 Evaluación abierta con el enlace: ahí están la rúbrica y la planilla de seguimiento. Además, Ana Suárez, de Historia, quiere leer tu secuencia y dejarte aportes.','Haz que el grupo vea solo 03 Para estudiantes, deja 04 Evaluación cerrada, dale a Ana el rol justo sobre tu secuencia y comprueba quién tiene acceso.'),
  iStep(IVCM),chPartG(CM1,GCM),chPartG(CM2,GCM),
- {h:()=>`<h3>Ahora en tu Drive</h3><ol><li>Revisa con quién está compartida la carpeta principal de tu secuencia.</li><li>Comparte 03 Para estudiantes como Lector y deja 04 Evaluación en Restringido.</li><li>Comparte Mi secuencia didáctica con un colega como Comentarista.</li></ol><div class="g-note">Algunas cuentas institucionales solo permiten compartir dentro de la institución. Si es tu caso, revisa igual las opciones del cuadro Compartir.</div><p><a class="g-btn" href="https://drive.google.com" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir Drive</a></p>${FIN}`}]},
+ {h:()=>`<h3>Después, en tu Drive</h3><ol><li>Revisa con quién está compartida la carpeta principal de tu secuencia.</li><li>Comparte 03 Para estudiantes como Lector y deja 04 Evaluación en Restringido.</li><li>Comparte Mi secuencia didáctica con un colega como Comentarista.</li></ol><div class="g-note">Ahora no hace falta. Lo vas a hacer en la unidad 2.7, con tu propia secuencia.</div><div class="g-note">Algunas cuentas institucionales solo permiten compartir dentro de la institución. Si es tu caso, revisa igual las opciones del cuadro Compartir.</div><p><a class="g-btn" href="https://drive.google.com" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir Drive</a></p>${FIN}`}]},
 col:{name:'Colaborar sin multiplicar versiones',start:colStart,steps:[
  sStep('Ana Suárez lee tu secuencia como Comentarista. Te dejó un comentario y una sugerencia, y hoy agregó un recurso en la clase 1. Pero ayer, al editar, se borró sin querer la síntesis de esa clase.','Recupera la síntesis sin perder lo que agregó Ana, responde y resuelve su comentario, decide sobre su sugerencia, pídele que revise la síntesis con un comentario asignado y guarda la versión con un nombre.'),
  iStep(IVCD),chPartG(CL1,GCL),chPartG(CL2,GCL),chPartG(CL3,GCL),
- {h:()=>`<h3>Ahora en tu documento</h3><ol><li>Abre Mi secuencia didáctica.</li><li>Deja un comentario en la parte 2 que mencione a un colega con @ y asígnale la tarea de leerla.</li><li>Cuando responda, haz el cambio que te sirva y resuelve el comentario.</li><li>Archivo, Historial de versiones, Asignar nombre a la versión actual.</li></ol><div class="g-note">Lo haces en la unidad 2.7, con tu propia secuencia.</div>${FIN}`}]}
+ {h:()=>`<h3>Después, en tu documento</h3><ol><li>Abre Mi secuencia didáctica.</li><li>Deja un comentario en la parte 2 que mencione a un colega con @ y asígnale la tarea de leerla.</li><li>Cuando responda, haz el cambio que te sirva y resuelve el comentario.</li><li>Archivo, Historial de versiones, Asignar nombre a la versión actual.</li></ol><div class="g-note">Ahora no hace falta. Lo vas a hacer en la unidad 2.7, con tu propia secuencia.</div>${FIN}`}]}
 
 };
 if(window.self!==window.top){const bn=document.querySelector('.banner .sp');const a=document.createElement('a');a.href=location.href;a.target='_blank';a.rel='noopener';a.textContent='Abrir en pantalla completa ↗';a.style.cssText='color:#fff;border:1px solid #fff8;border-radius:16px;padding:3px 12px;text-decoration:none;font-size:13px';bn.after(a)}
